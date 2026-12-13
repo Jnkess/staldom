@@ -28,8 +28,11 @@ function loadSavedUiState() {
 const savedUi = loadSavedUiState();
 
 const state = {
-  activeTab: savedUi?.activeTab || 'start', // 'start' | 'oferta' | 'kontakt'
-  groundStage: typeof savedUi?.groundStage === 'number' ? savedUi.groundStage : 0, // 0..5
+  activeTab: ['start', 'przygotowanie', 'oferta', 'kontakt'].includes(savedUi?.activeTab) ? savedUi.activeTab : 'start', // 'start' | 'przygotowanie' | 'oferta' | 'kontakt'
+  groundStage:
+    typeof savedUi?.groundStage === 'number'
+      ? Math.max(0, Math.min(GROUND_PREP_STAGES.length - 1, savedUi.groundStage))
+      : 0, // 0..4
   groundAutoPlay: true,
   activeStepIndex:
     typeof savedUi?.activeStepIndex === 'number'

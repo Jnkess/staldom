@@ -59,17 +59,6 @@ export const GROUND_PREP_STAGES = [
       'Ocieplenie wełną mineralną (15 cm ściany, 30 cm dach, 15 cm podłoga), montaż naturalnej elewacji drewnianej, pokrycia dachowego, 2-metrowych okien aluminiowych 3-szybowych i ciepłych drzwi 10 cm.',
     highlights: ['Elewacja drewniana', 'Wełna 15 / 30 / 15 cm', 'Okna alu 2 m + drzwi 10 cm'],
   },
-  {
-    id: 5,
-    shortTitle: 'Wykończenie wewnątrz',
-    title: '6. Wykończenie wewnątrz — gotowy do zamieszkania',
-    duration: '16–24 dni',
-    costLabel: 'W cenie',
-    costValue: 0,
-    description:
-      'Montaż niepalnych płyt cementowych i paneli drewnianych, ścian z paneli SPC imitujących tynk, kompletnej łazienki (szkło hartowane 10 mm), rekuperacji oraz 3 pieców elektrycznych kondensacyjnych (3×100 kg).',
-    highlights: ['Panele drewniane i SPC', 'Kompletna łazienka 10 mm', 'Rekuperacja + 3 piece'],
-  },
 ];
 
 export const CONFIG_STEPS = [

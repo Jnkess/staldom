@@ -20,6 +20,7 @@ import { mountHouseConfiguratorScene } from './houseConfiguratorScene.js';
 // Elementy DOM
 const navTabs = document.querySelectorAll('.nav-tab');
 const viewStart = document.getElementById('view-start');
+const viewPrzygotowanie = document.getElementById('view-przygotowanie');
 const viewOferta = document.getElementById('view-oferta');
 const viewKontakt = document.getElementById('view-kontakt');
 
@@ -51,16 +52,17 @@ function ensureHouseScene() {
 function renderTabs(state) {
   navTabs.forEach((btn) => {
     const isActive = btn.dataset.tab === state.activeTab;
-    btn.className = `nav-tab rounded-full px-3 py-1.5 text-xs font-semibold transition-all sm:px-5 sm:text-sm ${
+    btn.className = `nav-tab whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all sm:px-4 sm:text-sm ${
       isActive ? 'bg-stone-900 text-white shadow-sm' : 'text-stone-600 hover:text-stone-900'
     }`;
   });
 
   viewStart.classList.toggle('hidden', state.activeTab !== 'start');
+  viewPrzygotowanie.classList.toggle('hidden', state.activeTab !== 'przygotowanie');
   viewOferta.classList.toggle('hidden', state.activeTab !== 'oferta');
   viewKontakt.classList.toggle('hidden', state.activeTab !== 'kontakt');
 
-  if (state.activeTab === 'start') {
+  if (state.activeTab === 'przygotowanie') {
     ensureGroundScene();
     groundScene?.setActive(true);
     houseScene?.setActive(false);
@@ -152,11 +154,11 @@ function syncGroundAutoPlay(state) {
     clearTimeout(autoPlayTimer);
     autoPlayTimer = null;
   }
-  if (state.groundAutoPlay && state.activeTab === 'start') {
-    const delayMs = state.groundStage === GROUND_PREP_STAGES.length - 1 ? 6800 : 3400;
+  if (state.groundAutoPlay && state.activeTab === 'przygotowanie') {
+    const delayMs = state.groundStage === GROUND_PREP_STAGES.length - 1 ? 4200 : 3400;
     autoPlayTimer = setTimeout(() => {
       const cur = getState();
-      if (!cur.groundAutoPlay || cur.activeTab !== 'start') return;
+      if (!cur.groundAutoPlay || cur.activeTab !== 'przygotowanie') return;
       const next = (cur.groundStage + 1) % GROUND_PREP_STAGES.length;
       setGroundStage(next, false);
     }, delayMs);
@@ -401,6 +403,16 @@ document.getElementById('hero-go-offer-btn').addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+document.getElementById('intro-go-offer-btn')?.addEventListener('click', () => {
+  setActiveTab('oferta');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+document.getElementById('intro-scroll-process-btn')?.addEventListener('click', () => {
+  setActiveTab('przygotowanie');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
 document.getElementById('ground-cta-offer-btn').addEventListener('click', () => {
   setActiveTab('oferta');
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -487,5 +499,25 @@ function renderAll(state, reason = 'init') {
   renderContactSummary();
 }
 
+// Suwak trybu jasnego (Granat i Miedź) / ciemnego (Obsydian i Złoto)
+function syncThemeButtons() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.querySelectorAll('.theme-switch').forEach((btn) => {
+    btn.setAttribute('aria-checked', String(isDark));
+  });
+}
+
+document.querySelectorAll('.theme-switch').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('staldom_color_mode', next);
+    } catch {}
+    syncThemeButtons();
+  });
+});
+
 subscribe(renderAll);
+syncThemeButtons();
 renderAll(getState(), 'init');
