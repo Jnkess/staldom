@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STALDOM — Dom stalowy 70 m² z konfiguracją 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-stone-50 text-stone-900 antialiased selection:bg-amber-500/20 selection:text-amber-900">
+    <!-- GÓRNA NAWIGACJA — DOKŁADNIE 3 ZAKŁADKI: START, OFERTA, KONTAKT -->
+    <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
+      <div class="mx-auto flex h-14 max-w-7xl items-center justify-between px-3 sm:h-16 sm:px-6">
+        <!-- Logo -->
+        <button
+          id="brand-home-btn"
+          class="flex items-center gap-2 text-left focus:outline-none"
+          aria-label="STALDOM — Strona główna"
+        >
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-amber-400 shadow-sm sm:h-9 sm:w-9">
+            <svg class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 10.5L12 3l9 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M5 9.5V20h14V9.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9.5 20v-6h5v6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div>
+            <div class="font-display text-sm font-extrabold tracking-tight text-stone-900 sm:text-base">
+              STAL<span class="text-amber-600">DOM</span>
+            </div>
+            <div class="hidden text-[11px] font-medium text-stone-500 sm:block">Dom stalowy 70 m²</div>
+          </div>
+        </button>
+
+        <!-- 3 ZAKŁADKI NAWIGACJI -->
+        <nav class="flex items-center gap-1 rounded-full bg-stone-100 p-1" aria-label="Nawigacja główna">
+          <button
+            data-tab="start"
+            class="nav-tab rounded-full px-3 py-1.5 text-xs font-semibold transition-all sm:px-5 sm:text-sm"
+          >
+            Start
+          </button>
+          <button
+            data-tab="oferta"
+            class="nav-tab rounded-full px-3 py-1.5 text-xs font-semibold transition-all sm:px-5 sm:text-sm"
+          >
+            Oferta
+          </button>
+          <button
+            data-tab="kontakt"
+            class="nav-tab rounded-full px-3 py-1.5 text-xs font-semibold transition-all sm:px-5 sm:text-sm"
+          >
+            Kontakt
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================= ZAKŁADKA 1: START ================= -->
+    <main id="view-start" class="view-section">
+      <!-- Sekcja Hero + 3D Wizualizacja Przygotowania Gruntu -->
+      <section class="mx-auto max-w-7xl px-3 pb-10 pt-2.5 sm:px-6 sm:pt-8">
+        <div class="mb-2.5 flex flex-col gap-2 sm:mb-5 sm:gap-4 lg:mb-7 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full bg-amber-100/90 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900 sm:px-3 sm:py-1 sm:text-xs"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-600"></span>
+              Stan gotowy do zamieszkania już w 12 tygodni
+            </span>
+            <h1 class="mt-1.5 font-display text-xl font-extrabold leading-tight tracking-tight text-stone-900 sm:mt-2.5 sm:text-4xl">
+              Proces budowy
+            </h1>
+            <p class="mt-0.5 font-display text-sm font-bold text-stone-700 sm:mt-1.5 sm:text-xl">
+              Od przygotowania gruntu po wykończenia wnętrza
+            </p>
+          </div>
+          <div class="hidden flex-wrap items-center gap-2.5 sm:flex">
+            <button
+              id="hero-go-offer-btn"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-stone-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-stone-800 active:scale-[0.99]"
+            >
+              <span>Skonfiguruj swój dom 3D</span>
+              <svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- GŁÓWNA SCENA 3D: PRZYGOTOWANIE GRUNTU I MONTAŻ Z 2 KONTENERÓW -->
+        <div class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Lewa część: Viewport 3D -->
+            <div class="relative h-[235px] bg-slate-100 sm:h-[380px] lg:col-span-8 lg:h-[500px]">
+              <div id="ground-canvas-host" class="h-full w-full"></div>
+
+              <!-- Pasek nakładkowy: aktualny etap + czas + koszt -->
+              <div class="pointer-events-none absolute left-2.5 right-2.5 top-2.5 flex flex-wrap items-start justify-between gap-2 sm:left-4 sm:right-4 sm:top-4">
+                <div class="pointer-events-auto rounded-xl border border-white/70 bg-white/90 px-2.5 py-1.5 shadow-sm backdrop-blur-md sm:px-3 sm:py-2">
+                  <div class="flex items-center gap-2">
+                    <span
+                      id="ground-stage-pill"
+                      class="rounded-md bg-stone-900 px-2 py-0.5 text-[10px] font-bold text-amber-400 sm:text-[11px]"
+                    >
+                      ETAP 1 / 6
+                    </span>
+                    <span id="ground-stage-duration" class="text-[11px] font-semibold text-stone-700 sm:text-xs">16–24 dni</span>
+                  </div>
+                  <div id="ground-stage-cost-badge" class="mt-0.5 text-[11px] font-bold text-amber-700 sm:mt-1 sm:text-sm">
+                    Koszt etapu: 12 000 – 18 000 zł
+                  </div>
+                </div>
+
+                <!-- Sterowanie odtwarzaniem (tylko Play / Pause) -->
+                <div class="pointer-events-auto flex items-center rounded-xl border border-white/70 bg-white/90 p-1 shadow-sm backdrop-blur-md">
+                  <button
+                    id="ground-play-btn"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-white transition hover:bg-stone-700"
+                    aria-label="Pauza"
+                    title="Pauza"
+                  >
+                    <svg id="ground-icon-pause" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="6" y="4" width="4" height="16" rx="1" />
+                      <rect x="14" y="4" width="4" height="16" rx="1" />
+                    </svg>
+                    <svg id="ground-icon-play" class="hidden h-3.5 w-3.5 translate-x-[1px]" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M6 4.8a1 1 0 0 1 1.5-.86l12.2 7.2a1 1 0 0 1 0 1.72l-12.2 7.2A1 1 0 0 1 6 19.2V4.8Z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Podpowiedź obrotu 3D (bardziej przezroczyste tło) -->
+              <div class="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-stone-900/40 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm sm:bottom-3 sm:left-3 sm:px-3 sm:py-1 sm:text-[11px]">
+                Przeciągnij, aby obrócić widok 3D • Przybliż kółkiem lub palcami
+              </div>
+            </div>
+
+            <!-- Prawa część: Panel etapów, opis i koszty przygotowania gruntu -->
+            <div class="flex flex-col justify-between border-t border-stone-200 p-2.5 sm:p-5 lg:col-span-4 lg:border-l lg:border-t-0">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h2 class="font-display text-xs font-bold uppercase tracking-wider text-stone-500 sm:text-sm">
+                    Harmonogram i koszty
+                  </h2>
+                </div>
+
+                <!-- Lista 6 klikalnych etapów (2 kolumny na telefonie, 1 kolumna na PC — wszystko mieści się na jednym ekranie!) -->
+                <div id="ground-stage-list" class="mt-2 grid grid-cols-2 gap-1.5 sm:mt-3 sm:gap-2 lg:grid-cols-1"></div>
+              </div>
+
+              <div class="mt-2.5 border-t border-stone-100 pt-2.5 sm:mt-4 sm:pt-4">
+                <div class="flex items-center justify-between gap-2 text-[11px] text-stone-500 sm:text-xs">
+                  <span>Szacowany koszt gruntu + fundament:</span>
+                  <span class="shrink-0 font-bold text-stone-900">ok. 40 – 63 tys. zł</span>
+                </div>
+                <button
+                  id="ground-cta-offer-btn"
+                  class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-amber-700 sm:mt-3 sm:py-2.5 sm:text-sm"
+                >
+                  <span>Przejdź do personalizacji</span>
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 kluczowe parametry technologiczne -->
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:mt-7 lg:grid-cols-4">
+          <div class="rounded-xl border border-stone-200 bg-white p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Konstrukcja 70 m²</div>
+            <div class="mt-1 font-display text-lg font-extrabold text-stone-900 sm:text-xl">Stal 3 mm</div>
+            <p class="mt-1 text-xs text-stone-600">Podwójnie ocynkowana i malowana proszkowo.</p>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-white p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Izolacja całoroczna</div>
+            <div class="mt-1 font-display text-lg font-extrabold text-stone-900 sm:text-xl">15 / 30 / 15 cm</div>
+            <p class="mt-1 text-xs text-stone-600">Wełna mineralna: ściany 15 cm, dach 30 cm, podłoga 15 cm.</p>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-white p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Wykończenie premium</div>
+            <div class="mt-1 font-display text-lg font-extrabold text-stone-900 sm:text-xl">Okna 2 m / Drzwi 10 cm</div>
+            <p class="mt-1 text-xs text-stone-600">Aluminiowe okna 3-szybowe i ciepłe drzwi wejściowe.</p>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-white p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Koszt ogrzewania</div>
+            <div class="mt-1 font-display text-lg font-extrabold text-amber-700 sm:text-xl">~400–500 zł/m-c</div>
+            <p class="mt-1 text-xs text-stone-600">Rekuperacja + 3 piece kondensacyjne (3×100 kg) w cenie.</p>
+          </div>
+        </div>
+
+        <!-- SEKCJA 1: CO MASZ W CENIE — STAN „WNOSZĘ MEBLE I MIESZKAM!” -->
+        <div class="mt-8 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:mt-10 sm:p-7">
+          <div class="flex flex-col justify-between gap-3 border-b border-stone-100 pb-5 sm:flex-row sm:items-end">
+            <div>
+              <h2 class="font-display text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
+                Co otrzymujesz w standardzie naszego domu 70 m²?
+              </h2>
+              <p class="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
+                Bez szukania ekip wykończeniowych i ukrytych dopłat — dom przyjeżdża kompletny, ciepły i gotowy do zamieszkania od pierwszego dnia.
+              </p>
+            </div>
+            <div class="shrink-0 rounded-xl bg-emerald-50 px-4 py-2.5 text-left ring-1 ring-emerald-200 sm:text-right">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-800">Cena bazowa pod klucz</div>
+              <div class="font-display text-xl font-extrabold text-emerald-700 sm:text-2xl">od 249 000 zł</div>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
+              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">1. Konstrukcja na pokolenia</div>
+              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Stal 3 mm, podwójny ocynk</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
+                Solidny szkielet ze stali konstrukcyjnej o grubości <strong>3 mm</strong>, zabezpieczony <strong>podwójnym ocynkiem</strong> i trwałą <strong>powłoką proszkową</strong> — odporny na korozję i wilgoć.
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
+              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">2. Ciepły przez cały rok</div>
+              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Gruba izolacja z wełny mineralnej</h3>
+              <ul class="mt-1.5 space-y-1 text-xs text-stone-600">
+                <li>• <strong>Dach:</strong> 30 cm wełny mineralnej</li>
+                <li>• <strong>Ściany zewnętrzne:</strong> 15 cm wełny mineralnej</li>
+                <li>• <strong>Podłoga:</strong> 15 cm wełny mineralnej</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
+              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">3. Wykończenie premium</div>
+              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Okna 2 m i drzwi 10 cm</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
+                Jasne wnętrza dzięki wysokim na <strong>2 metry aluminiowym oknom trzyszybowym</strong> oraz wyjątkowo ciepłym drzwiom wejściowym o grubości <strong>10 cm</strong>.
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
+              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">4. Świeże powietrze i tanie grzanie</div>
+              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Rekuperacja + 3 piece (3×100 kg)</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
+                W cenie otrzymujesz <strong>rekuperację</strong> oraz <strong>3 piece elektryczne kondensacyjne po 100 kg każdy</strong>. Szacunkowy koszt ogrzewania zimą to jedynie <strong>ok. 400–500 zł/miesiąc</strong>.
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
+              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">5. Ściany i podłogi gotowe</div>
+              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Płyta niepalna, drewno i SPC</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
+                Na podłodze znajdują się <strong>niepalne płyty cementowe</strong> wykończone w cenie <strong>panelami drewnianymi</strong>. Wnętrze ścian pokrywają eleganckie <strong>panele SPC imitujące gładki tynk</strong>.
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
+              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">6. Gotowa łazienka w cenie</div>
+              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Kompletna armatura i szkło 10 mm</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
+                W pełni wyposażona łazienka w standardzie: nowoczesny prysznic z <strong>hartowanymi szybami 10 mm</strong>, umywalka oraz toaleta. Wnosisz meble i mieszkasz!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKCJA 2: PROSTY PRZEWODNIK DLA KLIENTA — FORMALNOŚCI, GRUNT I FUNDAMENTY -->
+        <div class="mt-6 rounded-2xl border border-stone-200 bg-stone-900 p-5 text-white shadow-sm sm:mt-8 sm:p-7">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-300">
+              PROSTY PRZEWODNIK KROK PO KROKU
+            </span>
+            <h2 class="mt-2 font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+              Co trzeba załatwić przed postawieniem domu?
+            </h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-300 sm:text-sm">
+              Dom do 70 m² można w Polsce postawić w uproszczonej procedurze <strong class="text-white">na zgłoszenie</strong> (bez klasycznego pozwolenia na budowę). Poniżej 4 proste kroki, które przygotowujesz przed przyjazdem naszych 2 kontenerów:
+            </p>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+              <div class="flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-stone-950">1</span>
+                <h3 class="font-display text-sm font-bold text-white">Zgoda i plan działki</h3>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-stone-300">
+                Sprawdź Miejscowy Plan (MPZP) lub uzyskaj Warunki Zabudowy (WZ). Dla domu mieszkalnego do 70 m² na własne potrzeby składasz w starostwie zgłoszenie z projektem budowlanym (adaptowanym do polskich norm śniegu i wiatru).
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+              <div class="flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-stone-950">2</span>
+                <h3 class="font-display text-sm font-bold text-white">Geodeta i badanie gruntu</h3>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-stone-300">
+                Zamów mapę do celów projektowych oraz prostą opinię geotechniczną (2–3 odwierty). Badanie wskaże nośność ziemi i poziom wód, co pozwoli dobrać najtańszy i najbezpieczniejszy fundament pod Twoją działkę.
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+              <div class="flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-stone-950">3</span>
+                <h3 class="font-display text-sm font-bold text-white">Media i dojazd kontenerów</h3>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-stone-300">
+                Przed wylaniem fundamentu wyprowadź w gruncie przepusty pod prąd, wodę i kanalizację (lub szambo/oczyszczalnię). Zapewnij też utwardzony dojazd na plac rozładunku dla transportu 2 kontenerów.
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+              <div class="flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-stone-950">4</span>
+                <h3 class="font-display text-sm font-bold text-white">Równy fundament z kotwami</h3>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-stone-300">
+                Lekki dom stalowy wymaga <strong>idealnie wypoziomowanej płyty fundamentowej</strong> (lub stóp/pali poniżej strefy przemarzania) z solidnym zakotwieniem przeciw podmuchom wiatru — wg naszego rysunku kotwienia.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-col items-start justify-between gap-3 rounded-xl bg-amber-500/10 p-4 ring-1 ring-amber-400/25 sm:flex-row sm:items-center">
+            <p class="text-xs leading-relaxed text-amber-100">
+              <strong class="text-amber-300">Ważne przy lekkiej konstrukcji stalowej:</strong> dostarczamy kompletny plan kotwienia i wytyczne fundamentowe dla Twojego wykonawcy, a stalowa konstrukcja spełnia rygorystyczne normy projektowe.
+            </p>
+            <button
+              onclick="document.querySelector('[data-tab=oferta]').click()"
+              class="shrink-0 rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold text-stone-950 transition hover:bg-amber-400"
+            >
+              Skonfiguruj dom 3D →
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= ZAKŁADKA 2: OFERTA (KONFIGURATOR 3D — 10 OPCJI) ================= -->
+    <main id="view-oferta" class="view-section hidden">
+      <div class="mx-auto max-w-7xl lg:px-6 lg:py-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-5">
+          <!-- LEWA / GÓRNA CZĘŚĆ: SCENA 3D DOMU (STICKY NA TELEFONIE I DESKTOPIE) -->
+          <div class="sticky top-14 z-20 bg-slate-100 sm:top-16 lg:top-20 lg:col-span-7 lg:h-[calc(100vh-6.5rem)] lg:overflow-hidden lg:rounded-2xl lg:border lg:border-stone-200 lg:shadow-sm">
+            <div class="relative h-[38vh] min-h-[245px] max-h-[340px] w-full lg:h-full lg:max-h-none">
+              <div id="house-canvas-host" class="h-full w-full"></div>
+
+              <!-- Komunikat „Wrzucono do projektu” (animacja jak w konfiguratorze aut) -->
+              <div
+                id="dropin-toast"
+                class="pointer-events-none absolute left-1/2 top-3 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-stone-900/90 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur-md"
+              ></div>
+
+              <!-- Pasek kamer i przełącznik dachu -->
+              <div class="no-scrollbar absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 overflow-x-auto sm:bottom-3.5 sm:left-3.5 sm:right-3.5">
+                <div class="flex items-center gap-1.5 rounded-xl border border-white/70 bg-white/90 p-1 shadow-sm backdrop-blur-md">
+                  <button
+                    data-cam="exterior"
+                    class="cam-btn whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold text-stone-700 transition hover:bg-stone-100 sm:text-xs"
+                  >
+                    Przód
+                  </button>
+                  <button
+                    data-cam="kitchen"
+                    class="cam-btn whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold text-stone-700 transition hover:bg-stone-100 sm:text-xs"
+                  >
+                    Kuchnia
+                  </button>
+                  <button
+                    data-cam="top"
+                    class="cam-btn whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold text-stone-700 transition hover:bg-stone-100 sm:text-xs"
+                  >
+                    Rzut z góry
+                  </button>
+                  <button
+                    data-cam="terrace"
+                    class="cam-btn whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold text-stone-700 transition hover:bg-stone-100 sm:text-xs"
+                  >
+                    Ogród / Taras
+                  </button>
+                </div>
+
+                <button
+                  id="toggle-roof-btn"
+                  class="whitespace-nowrap rounded-xl border border-white/70 bg-stone-900/90 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur-md transition hover:bg-stone-800 sm:text-xs"
+                  title="Pokaż lub ukryj dach"
+                >
+                  Dach
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRAWA / DOLNA CZĘŚĆ: PANEL KONFIGURACJI KROK PO KROKU (10 OPCJI) -->
+          <div class="flex flex-col bg-white pb-24 lg:col-span-5 lg:h-[calc(100vh-6.5rem)] lg:overflow-hidden lg:rounded-2xl lg:border lg:border-stone-200 lg:pb-0 lg:shadow-sm">
+            <!-- Pasek kroków 1..10 -->
+            <div class="border-b border-stone-200 px-3.5 py-3 sm:px-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span id="step-group-badge" class="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                    ZEWNĄTRZ • KROK 1 Z 10
+                  </span>
+                </div>
+                <button
+                  id="reset-config-btn"
+                  class="text-xs font-medium text-stone-500 underline-offset-2 hover:text-stone-900 hover:underline"
+                >
+                  Domyślna konfiguracja
+                </button>
+              </div>
+
+              <!-- Pasek numerków kroków 1-10 -->
+              <div id="step-pills-bar" class="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+            </div>
+
+            <!-- Aktywny krok — tytuł i 3 karty wyboru -->
+            <div class="custom-scroll flex-1 overflow-y-auto px-3.5 py-4 sm:px-5">
+              <h2 id="step-title" class="font-display text-lg font-extrabold text-stone-900 sm:text-xl"></h2>
+
+              <div id="step-options-container" class="mt-3.5 space-y-2.5"></div>
+
+              <!-- Nawigacja między krokami (wewnątrz panelu) -->
+              <div class="mt-5 flex items-center justify-between gap-3 pt-2">
+                <button
+                  id="prev-step-btn"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-50 disabled:opacity-40 sm:text-sm"
+                >
+                  ← Poprzedni
+                </button>
+                <button
+                  id="next-step-btn"
+                  class="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-stone-800 sm:text-sm"
+                >
+                  Następny krok →
+                </button>
+              </div>
+            </div>
+
+            <!-- STOPKA Z CENĄ NA ŻYWO (FIXED NA MOBILE, PRZYKLEJONA W PANELU NA DESKTOPIE) -->
+            <div class="fixed bottom-0 left-0 right-0 z-30 border-t border-stone-200 bg-white/95 px-3.5 py-3 shadow-[0_-6px_20px_rgba(0,0,0,0.06)] backdrop-blur-md lg:static lg:shadow-none sm:px-5">
+              <div class="mx-auto flex max-w-7xl items-center justify-between gap-3">
+                <button id="open-summary-btn" class="text-left focus:outline-none">
+                  <div class="flex items-center gap-1.5 text-[11px] font-medium text-stone-500">
+                    <span class="whitespace-nowrap">Szacunkowo brutto</span>
+                    <span class="whitespace-nowrap rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-700">
+                      Szczegóły ▲
+                    </span>
+                  </div>
+                  <div class="flex items-baseline gap-2">
+                    <span id="live-total-price" class="font-display text-lg font-extrabold text-stone-900 sm:text-2xl">
+                      0 zł
+                    </span>
+                    <span id="live-sqm-price" class="hidden text-xs font-medium text-stone-500 sm:inline"></span>
+                  </div>
+                </button>
+
+                <button
+                  id="offer-to-contact-btn"
+                  class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-amber-700 sm:px-5 sm:py-3 sm:text-sm"
+                >
+                  <span>Zapytaj o wycenę</span>
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL SZCZEGÓŁÓW WYCENY (WSZYSTKIE 10 OPCJI) -->
+      <div
+        id="summary-modal"
+        class="fixed inset-0 z-50 hidden items-end justify-center bg-stone-900/50 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+      >
+        <div class="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl">
+          <div class="flex items-center justify-between border-b border-stone-200 px-5 py-4">
+            <div>
+              <h3 class="font-display text-base font-extrabold text-stone-900">Podsumowanie Twojej konfiguracji</h3>
+              <p class="text-xs text-stone-500">Dom stalowy 70 m² (STALDOM) — 10 wybranych parametrów</p>
+            </div>
+            <button
+              id="close-summary-btn"
+              class="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100 hover:text-stone-900"
+              aria-label="Zamknij podsumowanie"
+            >
+              ✕
+            </button>
+          </div>
+          <div id="summary-modal-list" class="custom-scroll flex-1 space-y-2 overflow-y-auto px-5 py-4 text-sm"></div>
+          <div class="border-t border-stone-200 bg-stone-50 px-5 py-4">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-stone-700">Razem brutto (szacunkowo)</span>
+              <span id="summary-modal-total" class="font-display text-xl font-extrabold text-amber-700"></span>
+            </div>
+            <button
+              id="summary-go-contact-btn"
+              class="mt-3 w-full rounded-xl bg-stone-900 py-3 text-sm font-bold text-white transition hover:bg-stone-800"
+            >
+              Przejdź do formularza kontaktowego z tą konfiguracją →
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= ZAKŁADKA 3: KONTAKT ================= -->
+    <main id="view-kontakt" class="view-section hidden">
+      <section class="mx-auto max-w-6xl px-3 py-6 sm:px-6 sm:py-10">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center rounded-full bg-stone-200/80 px-3 py-1 text-xs font-semibold text-stone-700">
+            Bezpłatna konsultacja i wycena
+          </span>
+          <h1 class="mt-2.5 font-display text-2xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
+            Skontaktuj się z nami
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600 sm:text-base">
+            Twoja aktualna konfiguracja domu 70 m² z zakładki <strong class="text-stone-900">Oferta</strong> jest
+            automatycznie dołączona poniżej. Wyślij zapytanie — sprawdzimy warunki posadowienia na Twojej działce i
+            przygotujemy precyzyjny kosztorys.
+          </p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <!-- Lewa kolumna: Dołączona konfiguracja + Dane bezpośrednie -->
+          <div class="space-y-5 lg:col-span-5">
+            <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-base font-extrabold text-stone-900">Twoja konfiguracja 70 m²</h2>
+                <button
+                  id="contact-edit-config-btn"
+                  class="text-xs font-semibold text-amber-700 hover:text-amber-800 hover:underline"
+                >
+                  Edytuj w 3D →
+                </button>
+              </div>
+              <div id="contact-config-list" class="mt-3 space-y-1.5 text-xs"></div>
+              <div class="mt-4 flex items-center justify-between border-t border-stone-200 pt-3">
+                <span class="text-xs font-semibold text-stone-600">Szacunkowy koszt całości</span>
+                <span id="contact-total-price" class="font-display text-lg font-extrabold text-amber-700"></span>
+              </div>
+              <button
+                id="copy-config-btn"
+                class="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-semibold text-stone-700 transition hover:bg-stone-100"
+              >
+                <span id="copy-config-label">Kopiuj specyfikację do schowka</span>
+              </button>
+            </div>
+
+            <div class="rounded-2xl border border-stone-200 bg-stone-900 p-5 text-white shadow-sm">
+              <h2 class="font-display text-base font-bold text-amber-400">Bezpośredni kontakt</h2>
+              <div class="mt-3 space-y-2.5 text-sm">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <span class="text-stone-400">Telefon / WhatsApp</span>
+                  <a href="tel:+48500600700" class="font-semibold hover:text-amber-300">+48 500 600 700</a>
+                </div>
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <span class="text-stone-400">E-mail</span>
+                  <a href="mailto:kontakt@staldom.pl" class="font-semibold hover:text-amber-300">kontakt@staldom.pl</a>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-stone-400">Godziny pracy</span>
+                  <span class="font-medium text-stone-200">Pn–Pt 8:00–18:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prawa kolumna: Formularz kontaktowy (100% frontend) -->
+          <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7">
+            <h2 class="font-display text-lg font-extrabold text-stone-900">Wyślij zapytanie o projekt</h2>
+            <p class="mt-1 text-xs text-stone-500">
+              Odpowiadamy zazwyczaj w ciągu 24 godzin roboczych.
+            </p>
+
+            <form id="contact-form" class="mt-5 space-y-4">
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="input-name" class="block text-xs font-semibold text-stone-700">Imię i nazwisko *</label>
+                  <input
+                    id="input-name"
+                    type="text"
+                    required
+                    placeholder="Jan Kowalski"
+                    class="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20"
+                  />
+                </div>
+                <div>
+                  <label for="input-phone" class="block text-xs font-semibold text-stone-700">Telefon *</label>
+                  <input
+                    id="input-phone"
+                    type="tel"
+                    required
+                    placeholder="+48 600 000 000"
+                    class="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="input-email" class="block text-xs font-semibold text-stone-700">Adres e-mail *</label>
+                  <input
+                    id="input-email"
+                    type="email"
+                    required
+                    placeholder="jan@domena.pl"
+                    class="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20"
+                  />
+                </div>
+                <div>
+                  <label for="input-location" class="block text-xs font-semibold text-stone-700">Lokalizacja działki (miejscowość / woj.)</label>
+                  <input
+                    id="input-location"
+                    type="text"
+                    placeholder="np. okolice Krakowa, małopolskie"
+                    class="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="input-message" class="block text-xs font-semibold text-stone-700">Dodatkowe pytania / uwagi</label>
+                <textarea
+                  id="input-message"
+                  rows="3"
+                  placeholder="Np. planowany termin budowy, ukształtowanie działki, pytania o transport kontenerów..."
+                  class="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20"
+                ></textarea>
+              </div>
+
+              <div class="flex items-start gap-2.5">
+                <input
+                  id="input-consent"
+                  type="checkbox"
+                  required
+                  class="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-amber-600"
+                />
+                <label for="input-consent" class="text-xs leading-relaxed text-stone-600">
+                  Wyrażam zgodę na kontakt telefoniczny lub mailowy w celu przedstawienia szczegółowej wyceny
+                  skonfigurowanego domu stalowego 70 m².
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full rounded-xl bg-stone-900 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-stone-800 active:scale-[0.99]"
+              >
+                Wyślij zapytanie wraz z konfiguracją 3D
+              </button>
+
+              <div
+                id="contact-success-box"
+                class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900"
+              >
+                <div class="font-bold">Dziękujemy! Zapytanie zostało przygotowane.</div>
+                <p class="mt-1 leading-relaxed text-emerald-800">
+                  W tej wersji podglądowej formularz działa w 100% po stronie przeglądarki (bez backendu). Przy
+                  publikacji na Cloudflare Pages / Netlify wystarczy wkleić bezpłatny klucz Web3Forms lub Formspree,
+                  aby wiadomości trafiały prosto na Twoją skrzynkę e-mail.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+    <script>
+      // Automatyczne szybkie przeładowanie lokalnie (wyłączone automatycznie na produkcji)
+      (function () {
+        const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const isEmbedded = new URLSearchParams(location.search).get('embedded') === '1';
+        if (!isLocal || isEmbedded) return;
+        let lastStamp = null;
+        setInterval(async () => {
+          try {
+            const res = await fetch('/__reload_stamp', { cache: 'no-store' });
+            if (!res.ok) return;
+            const [appStamp] = (await res.text()).split('|');
+            if (lastStamp && appStamp && appStamp !== lastStamp) {
+              location.reload();
+            }
+            lastStamp = appStamp;
+          } catch {}
+        }, 600);
+      })();
+    </script>
+  </body>
+</html>
