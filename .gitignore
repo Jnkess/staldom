@@ -1,0 +1,19 @@
+# Local-only helper tools
+serve.ps1
+uruchom-strone.bat
+simulator.html
+
+# Documentation, architecture & AI/Claude/Agent files (kept local only)
+*.md
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+ARCHITECTURE.md
+.claude/
+.agents/
+.agent/
+.cursor/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

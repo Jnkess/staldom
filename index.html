@@ -1,13 +1,23 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>STALDOM — Dom stalowy 70 m² z konfiguracją 3D</title>
+    <script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('staldom_color_mode');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -34,58 +44,284 @@
     </script>
   </head>
   <body class="bg-stone-50 text-stone-900 antialiased selection:bg-amber-500/20 selection:text-amber-900">
-    <!-- GÓRNA NAWIGACJA — DOKŁADNIE 3 ZAKŁADKI: START, OFERTA, KONTAKT -->
+    <!-- GÓRNA NAWIGACJA — 4 ZAKŁADKI + PRZEŁĄCZNIK TRYBU JASNEGO / CIEMNEGO -->
     <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
-      <div class="mx-auto flex h-14 max-w-7xl items-center justify-between px-3 sm:h-16 sm:px-6">
-        <!-- Logo -->
-        <button
-          id="brand-home-btn"
-          class="flex items-center gap-2 text-left focus:outline-none"
-          aria-label="STALDOM — Strona główna"
-        >
-          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-amber-400 shadow-sm sm:h-9 sm:w-9">
-            <svg class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M3 10.5L12 3l9 7.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M5 9.5V20h14V9.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M9.5 20v-6h5v6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <div>
-            <div class="font-display text-sm font-extrabold tracking-tight text-stone-900 sm:text-base">
-              STAL<span class="text-amber-600">DOM</span>
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-3 py-2 sm:h-16 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-0">
+        <!-- Logo + mobilny przełącznik motywu -->
+        <div class="flex w-full items-center justify-between sm:w-auto">
+          <button
+            id="brand-home-btn"
+            class="flex items-center gap-2 text-left focus:outline-none"
+            aria-label="STALDOM — Strona główna"
+          >
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-amber-400 shadow-sm sm:h-9 sm:w-9">
+              <svg class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 10.5L12 3l9 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M5 9.5V20h14V9.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M9.5 20v-6h5v6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <div class="font-display text-sm font-extrabold tracking-tight text-stone-900 sm:text-base">
+                STAL<span class="text-amber-600">DOM</span>
+              </div>
+              <div class="hidden text-[11px] font-medium text-stone-500 sm:block">Dom stalowy 70 m²</div>
             </div>
-            <div class="hidden text-[11px] font-medium text-stone-500 sm:block">Dom stalowy 70 m²</div>
-          </div>
-        </button>
+          </button>
 
-        <!-- 3 ZAKŁADKI NAWIGACJI -->
-        <nav class="flex items-center gap-1 rounded-full bg-stone-100 p-1" aria-label="Nawigacja główna">
+          <!-- Suwak trybu jasnego / ciemnego (słońce ↔ księżyc, mobile) -->
           <button
-            data-tab="start"
-            class="nav-tab rounded-full px-3 py-1.5 text-xs font-semibold transition-all sm:px-5 sm:text-sm"
+            id="theme-toggle-mobile"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Przełącz tryb jasny i ciemny"
+            title="Tryb jasny / ciemny"
+            class="theme-switch sm:hidden"
           >
-            Start
+            <span class="theme-switch-track">
+              <svg class="theme-switch-icon theme-switch-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+              </svg>
+              <svg class="theme-switch-icon theme-switch-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="theme-switch-thumb"></span>
+            </span>
           </button>
+        </div>
+
+        <!-- 4 ZAKŁADKI NAWIGACJI + desktopowy przełącznik motywu -->
+        <div class="flex w-full items-center gap-2 sm:w-auto">
+          <nav class="flex w-full items-center justify-between gap-0.5 rounded-full bg-stone-100 p-1 sm:w-auto sm:justify-start sm:gap-1" aria-label="Nawigacja główna">
+            <button
+              data-tab="start"
+              class="nav-tab whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all sm:px-4 sm:text-sm"
+            >
+              Start
+            </button>
+            <button
+              data-tab="przygotowanie"
+              class="nav-tab whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all sm:px-4 sm:text-sm"
+            >
+              Jak się przygotować
+            </button>
+            <button
+              data-tab="oferta"
+              class="nav-tab whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all sm:px-4 sm:text-sm"
+            >
+              Oferta
+            </button>
+            <button
+              data-tab="kontakt"
+              class="nav-tab whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all sm:px-4 sm:text-sm"
+            >
+              Kontakt
+            </button>
+          </nav>
+
+          <!-- Suwak trybu jasnego / ciemnego (słońce ↔ księżyc, desktop) -->
           <button
-            data-tab="oferta"
-            class="nav-tab rounded-full px-3 py-1.5 text-xs font-semibold transition-all sm:px-5 sm:text-sm"
+            id="theme-toggle-desktop"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Przełącz tryb jasny i ciemny"
+            title="Tryb jasny / ciemny"
+            class="theme-switch hidden shrink-0 sm:inline-flex"
           >
-            Oferta
+            <span class="theme-switch-track">
+              <svg class="theme-switch-icon theme-switch-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+              </svg>
+              <svg class="theme-switch-icon theme-switch-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="theme-switch-thumb"></span>
+            </span>
           </button>
-          <button
-            data-tab="kontakt"
-            class="nav-tab rounded-full px-3 py-1.5 text-xs font-semibold transition-all sm:px-5 sm:text-sm"
-          >
-            Kontakt
-          </button>
-        </nav>
+        </div>
       </div>
     </header>
 
     <!-- ================= ZAKŁADKA 1: START ================= -->
     <main id="view-start" class="view-section">
-      <!-- Sekcja Hero + 3D Wizualizacja Przygotowania Gruntu -->
-      <section class="mx-auto max-w-7xl px-3 pb-10 pt-2.5 sm:px-6 sm:pt-8">
+      <!-- INTRO FIRMOWE HERO Z DUŻYM ZDJĘCIEM PRZYKŁADOWEGO DOMU 70 M² -->
+      <section class="mx-auto max-w-7xl px-3 pt-3 sm:px-6 sm:pt-6">
+        <div class="relative overflow-hidden rounded-2xl border border-stone-200/80 bg-stone-950 shadow-lg sm:rounded-3xl">
+          <!-- Na telefonie/tablecie: 100% jasne zdjęcie domu na górze z ceną w lewym dolnym rogu; na desktopie: pełne tło hero -->
+          <div class="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/9] lg:static lg:aspect-auto">
+            <img
+              src="./images/hero-dom-70m2.jpg"
+              alt="Nowoczesny całoroczny dom stalowy 70 m² STALDOM z dachem jednospadowym, elewacją z blachy na rąbek i modrzewia oraz tarasem"
+              class="h-full w-full object-cover object-center lg:absolute lg:inset-0 lg:object-[68%_center]"
+            />
+            <div class="absolute bottom-2.5 left-2.5 z-10 rounded-xl border border-emerald-400/40 bg-emerald-950/80 px-3 py-1.5 shadow-md backdrop-blur-md sm:bottom-3.5 sm:left-3.5 sm:px-4 sm:py-2 lg:hidden">
+              <div class="text-[9.5px] font-semibold uppercase tracking-wide text-emerald-300 sm:text-[10px]">Cena bazowa pod klucz</div>
+              <div class="mt-0.5 font-display text-sm font-extrabold text-white sm:text-base">od 249 000 zł</div>
+            </div>
+          </div>
+
+          <!-- Gradient przyciemniający WYŁĄCZNIE na desktopie (na telefonie zdjęcie pozostaje w 100% jasne i czyste!) -->
+          <div
+            class="pointer-events-none absolute inset-0 hidden lg:block"
+            style="background: linear-gradient(95deg, rgba(12, 10, 9, 0.88) 0%, rgba(12, 10, 9, 0.72) 38%, rgba(12, 10, 9, 0.28) 62%, rgba(12, 10, 9, 0.05) 100%);"
+          ></div>
+
+          <!-- Treść powitalna firmy: na telefonie czysto pod zdjęciem, na desktopie po lewej stronie -->
+          <div class="relative z-10 flex flex-col justify-between gap-4 p-4 sm:gap-5 sm:p-7 lg:min-h-[590px] lg:gap-6 lg:p-12">
+            <!-- Główny przekaz o tym, co robimy -->
+            <div class="my-auto max-w-xl py-1 lg:py-2">
+              <h1 class="font-display text-2xl font-extrabold leading-[1.12] tracking-tight text-white drop-shadow-md sm:text-4xl lg:text-[44px]">
+                Całoroczne domy stalowe <span class="text-amber-400">70 m²</span> — pod klucz w 12 tygodni.
+              </h1>
+              <p class="mt-3 text-xs leading-relaxed text-stone-100 drop-shadow-sm sm:mt-4 sm:text-base">
+                Projektujemy, prefabrykujemy i stawiamy na Twojej działce kompletne domy na solidnym szkielecie ze
+                stali 3 mm. Jedna dopracowana bryła, przejrzyste koszty od pierwszego dnia i pełna personalizacja
+                wyglądu w naszym konfiguratorze 3D.
+              </p>
+
+              <!-- 2 przyciski akcji -->
+              <div class="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
+                <button
+                  id="intro-go-offer-btn"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-stone-950 shadow-md transition hover:bg-amber-400 active:scale-[0.99] sm:px-6 sm:py-3.5 sm:text-sm"
+                >
+                  <span>Skonfiguruj swój dom 3D</span>
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button
+                  id="intro-scroll-process-btn"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-white/20 sm:px-5 sm:py-3.5 sm:text-sm"
+                >
+                  <span>Jak się przygotować</span>
+                  <svg class="h-4 w-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dolny kafelek z ceną bazową (desktop: lewy dolny róg zdjęcia hero; na mobile umieszczony na samym zdjęciu wyżej) -->
+            <div class="hidden lg:flex">
+              <div class="rounded-xl border border-emerald-400/35 bg-emerald-950/70 px-5 py-3 backdrop-blur-md">
+                <div class="text-[11px] font-semibold uppercase tracking-wide text-emerald-300">Cena bazowa pod klucz</div>
+                <div class="mt-0.5 font-display text-lg font-extrabold text-white">od 249 000 zł</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STANDARD DOMU 70 M² — JEDNA ZWIĘZŁA, CZYTELNA SEKCJA BEZ POWTÓRZEŃ -->
+      <section class="mx-auto max-w-7xl px-3 pb-10 pt-4 sm:px-6 sm:pt-7">
+        <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-7">
+          <div class="flex flex-col justify-between gap-2.5 border-b border-stone-100 pb-3.5 sm:flex-row sm:items-end sm:pb-5">
+            <div>
+              <h2 class="font-display text-lg font-extrabold tracking-tight text-stone-900 sm:text-2xl">
+                Co otrzymujesz w standardzie domu 70 m²?
+              </h2>
+              <p class="mt-0.5 text-xs text-stone-500 sm:mt-1 sm:text-sm">
+                Kompletny, całoroczny dom bez ukrytych dopłat — wszystko poniższe jest już w cenie bazowej.
+              </p>
+            </div>
+            <div class="hidden shrink-0 rounded-xl bg-emerald-50 px-4 py-2 text-right ring-1 ring-emerald-200 sm:block">
+              <div class="text-[10px] font-bold uppercase tracking-wide text-emerald-800">Cena bazowa pod klucz</div>
+              <div class="font-display text-xl font-extrabold text-emerald-700">od 249 000 zł</div>
+            </div>
+          </div>
+
+          <!-- Kompaktowa, ultra-czytelna lista 6 parametrów (na telefonie zwięzłe wiersze, na desktopie 3×2) -->
+          <div class="mt-3 divide-y divide-stone-100 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-3.5 sm:divide-y-0 lg:grid-cols-3">
+            <div class="flex items-start gap-3 py-2.5 sm:block sm:rounded-xl sm:bg-stone-50 sm:p-4 sm:ring-1 sm:ring-stone-200/70">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-[11px] font-extrabold text-amber-400 sm:hidden">1</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 class="font-display text-xs font-bold text-stone-900 sm:text-sm">Konstrukcja na pokolenia</h3>
+                  <span class="rounded-md bg-stone-100 px-2 py-0.5 text-[11px] font-extrabold text-stone-800 sm:bg-white sm:ring-1 sm:ring-stone-200">Stal 3 mm</span>
+                </div>
+                <p class="mt-1 text-[11.5px] leading-snug text-stone-600 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+                  Szkielet ze stali <strong>3 mm</strong>, podwójnie ocynkowanej i malowanej proszkowo — odporny na korozję i wilgoć.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 py-2.5 sm:block sm:rounded-xl sm:bg-stone-50 sm:p-4 sm:ring-1 sm:ring-stone-200/70">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-[11px] font-extrabold text-amber-400 sm:hidden">2</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 class="font-display text-xs font-bold text-stone-900 sm:text-sm">Izolacja całoroczna</h3>
+                  <span class="rounded-md bg-stone-100 px-2 py-0.5 text-[11px] font-extrabold text-stone-800 sm:bg-white sm:ring-1 sm:ring-stone-200">15 / 30 / 15 cm</span>
+                </div>
+                <p class="mt-1 text-[11.5px] leading-snug text-stone-600 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+                  Wełna mineralna: <strong>15 cm</strong> ściany, <strong>30 cm</strong> dach i <strong>15 cm</strong> podłoga.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 py-2.5 sm:block sm:rounded-xl sm:bg-stone-50 sm:p-4 sm:ring-1 sm:ring-stone-200/70">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-[11px] font-extrabold text-amber-400 sm:hidden">3</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 class="font-display text-xs font-bold text-stone-900 sm:text-sm">Wykończenie premium</h3>
+                  <span class="rounded-md bg-stone-100 px-2 py-0.5 text-[11px] font-extrabold text-stone-800 sm:bg-white sm:ring-1 sm:ring-stone-200">Okna 2 m / Drzwi 10 cm</span>
+                </div>
+                <p class="mt-1 text-[11.5px] leading-snug text-stone-600 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+                  Aluminiowe okna <strong>3-szybowe</strong> o wys. 2 m oraz ciepłe drzwi wejściowe o grubości <strong>10 cm</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 py-2.5 sm:block sm:rounded-xl sm:bg-stone-50 sm:p-4 sm:ring-1 sm:ring-stone-200/70">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-[11px] font-extrabold text-amber-400 sm:hidden">4</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 class="font-display text-xs font-bold text-stone-900 sm:text-sm">Ogrzewanie i rekuperacja</h3>
+                  <span class="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-extrabold text-amber-800">~400–500 zł/m-c</span>
+                </div>
+                <p class="mt-1 text-[11.5px] leading-snug text-stone-600 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+                  <strong>Rekuperacja</strong> oraz <strong>3 piece elektryczne kondensacyjne</strong> (3×100 kg) w cenie domu.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 py-2.5 sm:block sm:rounded-xl sm:bg-stone-50 sm:p-4 sm:ring-1 sm:ring-stone-200/70">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-[11px] font-extrabold text-amber-400 sm:hidden">5</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 class="font-display text-xs font-bold text-stone-900 sm:text-sm">Gotowe ściany i podłogi</h3>
+                  <span class="rounded-md bg-stone-100 px-2 py-0.5 text-[11px] font-extrabold text-stone-800 sm:bg-white sm:ring-1 sm:ring-stone-200">Drewno + SPC</span>
+                </div>
+                <p class="mt-1 text-[11.5px] leading-snug text-stone-600 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+                  Niepalne płyty cementowe, <strong>panele drewniane</strong> oraz ściany z paneli <strong>SPC</strong> imitujących tynk.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 py-2.5 sm:block sm:rounded-xl sm:bg-stone-50 sm:p-4 sm:ring-1 sm:ring-stone-200/70">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-[11px] font-extrabold text-amber-400 sm:hidden">6</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 class="font-display text-xs font-bold text-stone-900 sm:text-sm">Kompletna łazienka</h3>
+                  <span class="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">✓ W cenie</span>
+                </div>
+                <p class="mt-1 text-[11.5px] leading-snug text-stone-600 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+                  Prysznic ze <strong>szkła hartowanego 10 mm</strong>, szafka z umywalką, lustro LED i toaleta — gotowa od pierwszego dnia.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= ZAKŁADKA 2: JAK SIĘ PRZYGOTOWAĆ (PROCES BUDOWY 3D + PRZEWODNIK) ================= -->
+    <main id="view-przygotowanie" class="view-section hidden">
+      <section id="build-process-section" class="mx-auto max-w-7xl px-3 pb-10 pt-2.5 sm:px-6 sm:pt-8">
         <div class="mb-2.5 flex flex-col gap-2 sm:mb-5 sm:gap-4 lg:mb-7 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-2xl">
             <span
@@ -129,7 +365,7 @@
                       id="ground-stage-pill"
                       class="rounded-md bg-stone-900 px-2 py-0.5 text-[10px] font-bold text-amber-400 sm:text-[11px]"
                     >
-                      ETAP 1 / 6
+                      ETAP 1 / 5
                     </span>
                     <span id="ground-stage-duration" class="text-[11px] font-semibold text-stone-700 sm:text-xs">16–24 dni</span>
                   </div>
@@ -195,163 +431,81 @@
           </div>
         </div>
 
-        <!-- 4 kluczowe parametry technologiczne -->
-        <div class="mt-5 grid grid-cols-2 gap-3 sm:mt-7 lg:grid-cols-4">
-          <div class="rounded-xl border border-stone-200 bg-white p-4">
-            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Konstrukcja 70 m²</div>
-            <div class="mt-1 font-display text-lg font-extrabold text-stone-900 sm:text-xl">Stal 3 mm</div>
-            <p class="mt-1 text-xs text-stone-600">Podwójnie ocynkowana i malowana proszkowo.</p>
-          </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-4">
-            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Izolacja całoroczna</div>
-            <div class="mt-1 font-display text-lg font-extrabold text-stone-900 sm:text-xl">15 / 30 / 15 cm</div>
-            <p class="mt-1 text-xs text-stone-600">Wełna mineralna: ściany 15 cm, dach 30 cm, podłoga 15 cm.</p>
-          </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-4">
-            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Wykończenie premium</div>
-            <div class="mt-1 font-display text-lg font-extrabold text-stone-900 sm:text-xl">Okna 2 m / Drzwi 10 cm</div>
-            <p class="mt-1 text-xs text-stone-600">Aluminiowe okna 3-szybowe i ciepłe drzwi wejściowe.</p>
-          </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-4">
-            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Koszt ogrzewania</div>
-            <div class="mt-1 font-display text-lg font-extrabold text-amber-700 sm:text-xl">~400–500 zł/m-c</div>
-            <p class="mt-1 text-xs text-stone-600">Rekuperacja + 3 piece kondensacyjne (3×100 kg) w cenie.</p>
-          </div>
-        </div>
-
-        <!-- SEKCJA 1: CO MASZ W CENIE — STAN „WNOSZĘ MEBLE I MIESZKAM!” -->
-        <div class="mt-8 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:mt-10 sm:p-7">
-          <div class="flex flex-col justify-between gap-3 border-b border-stone-100 pb-5 sm:flex-row sm:items-end">
-            <div>
-              <h2 class="font-display text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
-                Co otrzymujesz w standardzie naszego domu 70 m²?
-              </h2>
-              <p class="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
-                Bez szukania ekip wykończeniowych i ukrytych dopłat — dom przyjeżdża kompletny, ciepły i gotowy do zamieszkania od pierwszego dnia.
-              </p>
-            </div>
-            <div class="shrink-0 rounded-xl bg-emerald-50 px-4 py-2.5 text-left ring-1 ring-emerald-200 sm:text-right">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-800">Cena bazowa pod klucz</div>
-              <div class="font-display text-xl font-extrabold text-emerald-700 sm:text-2xl">od 249 000 zł</div>
-            </div>
-          </div>
-
-          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
-              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">1. Konstrukcja na pokolenia</div>
-              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Stal 3 mm, podwójny ocynk</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
-                Solidny szkielet ze stali konstrukcyjnej o grubości <strong>3 mm</strong>, zabezpieczony <strong>podwójnym ocynkiem</strong> i trwałą <strong>powłoką proszkową</strong> — odporny na korozję i wilgoć.
-              </p>
-            </div>
-
-            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
-              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">2. Ciepły przez cały rok</div>
-              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Gruba izolacja z wełny mineralnej</h3>
-              <ul class="mt-1.5 space-y-1 text-xs text-stone-600">
-                <li>• <strong>Dach:</strong> 30 cm wełny mineralnej</li>
-                <li>• <strong>Ściany zewnętrzne:</strong> 15 cm wełny mineralnej</li>
-                <li>• <strong>Podłoga:</strong> 15 cm wełny mineralnej</li>
-              </ul>
-            </div>
-
-            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
-              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">3. Wykończenie premium</div>
-              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Okna 2 m i drzwi 10 cm</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
-                Jasne wnętrza dzięki wysokim na <strong>2 metry aluminiowym oknom trzyszybowym</strong> oraz wyjątkowo ciepłym drzwiom wejściowym o grubości <strong>10 cm</strong>.
-              </p>
-            </div>
-
-            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
-              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">4. Świeże powietrze i tanie grzanie</div>
-              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Rekuperacja + 3 piece (3×100 kg)</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
-                W cenie otrzymujesz <strong>rekuperację</strong> oraz <strong>3 piece elektryczne kondensacyjne po 100 kg każdy</strong>. Szacunkowy koszt ogrzewania zimą to jedynie <strong>ok. 400–500 zł/miesiąc</strong>.
-              </p>
-            </div>
-
-            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
-              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">5. Ściany i podłogi gotowe</div>
-              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Płyta niepalna, drewno i SPC</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
-                Na podłodze znajdują się <strong>niepalne płyty cementowe</strong> wykończone w cenie <strong>panelami drewnianymi</strong>. Wnętrze ścian pokrywają eleganckie <strong>panele SPC imitujące gładki tynk</strong>.
-              </p>
-            </div>
-
-            <div class="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200/70">
-              <div class="text-xs font-bold uppercase tracking-wide text-amber-700">6. Gotowa łazienka w cenie</div>
-              <h3 class="mt-1 font-display text-sm font-bold text-stone-900">Kompletna armatura i szkło 10 mm</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
-                W pełni wyposażona łazienka w standardzie: nowoczesny prysznic z <strong>hartowanymi szybami 10 mm</strong>, umywalka oraz toaleta. Wnosisz meble i mieszkasz!
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- SEKCJA 2: PROSTY PRZEWODNIK DLA KLIENTA — FORMALNOŚCI, GRUNT I FUNDAMENTY -->
-        <div class="mt-6 rounded-2xl border border-stone-200 bg-stone-900 p-5 text-white shadow-sm sm:mt-8 sm:p-7">
-          <div class="max-w-3xl">
-            <span class="inline-flex items-center rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-300">
-              PROSTY PRZEWODNIK KROK PO KROKU
+        <!-- SEKCJA: PROSTY PRZEWODNIK DLA KLIENTA — FORMALNOŚCI, GRUNT I FUNDAMENTY (ZWIĘZŁY I CZYTELNY NA TELEFONIE) -->
+        <div class="mt-5 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:mt-8 sm:p-6 lg:p-7">
+          <div class="border-b border-stone-100 pb-3.5 sm:pb-5">
+            <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-900 sm:text-xs">
+              Przewodnik krok po kroku
             </span>
-            <h2 class="mt-2 font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+            <h2 class="mt-1.5 font-display text-lg font-extrabold tracking-tight text-stone-900 sm:text-2xl">
               Co trzeba załatwić przed postawieniem domu?
             </h2>
-            <p class="mt-1.5 text-xs leading-relaxed text-stone-300 sm:text-sm">
-              Dom do 70 m² można w Polsce postawić w uproszczonej procedurze <strong class="text-white">na zgłoszenie</strong> (bez klasycznego pozwolenia na budowę). Poniżej 4 proste kroki, które przygotowujesz przed przyjazdem naszych 2 kontenerów:
+            <p class="mt-0.5 text-xs text-stone-600 sm:mt-1 sm:text-sm">
+              Dom do 70 m² postawisz w uproszczonej procedurze <strong class="text-stone-900">na zgłoszenie</strong> (bez pozwolenia na budowę). Wystarczą 4 kroki przed przyjazdem 2 kontenerów:
             </p>
           </div>
 
-          <div class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
-              <div class="flex items-center gap-2">
-                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-stone-950">1</span>
-                <h3 class="font-display text-sm font-bold text-white">Zgoda i plan działki</h3>
+          <div class="mt-2.5 divide-y divide-stone-100 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-3.5 sm:divide-y-0 lg:grid-cols-4">
+            <div class="flex items-start gap-3 py-2.5 sm:block sm:rounded-xl sm:bg-stone-50 sm:p-4 sm:ring-1 sm:ring-stone-200/70">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-xs font-extrabold text-stone-950 sm:mb-2">1</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 class="font-display text-xs font-bold text-stone-900 sm:text-sm">Zgoda i plan działki</h3>
+                  <span class="rounded-md bg-stone-100 px-2 py-0.5 text-[10.5px] font-bold text-stone-700 sm:bg-white sm:ring-1 sm:ring-stone-200">Na zgłoszenie</span>
+                </div>
+                <p class="mt-1 text-[11.5px] leading-snug text-stone-600 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+                  Sprawdź MPZP lub uzyskaj WZ i złóż w starostwie proste <strong>zgłoszenie budowy do 70 m²</strong> z adaptacją projektu.
+                </p>
               </div>
-              <p class="mt-2 text-xs leading-relaxed text-stone-300">
-                Sprawdź Miejscowy Plan (MPZP) lub uzyskaj Warunki Zabudowy (WZ). Dla domu mieszkalnego do 70 m² na własne potrzeby składasz w starostwie zgłoszenie z projektem budowlanym (adaptowanym do polskich norm śniegu i wiatru).
-              </p>
             </div>
 
-            <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
-              <div class="flex items-center gap-2">
-                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-stone-950">2</span>
-                <h3 class="font-display text-sm font-bold text-white">Geodeta i badanie gruntu</h3>
+            <div class="flex items-start gap-3 py-2.5 sm:block sm:rounded-xl sm:bg-stone-50 sm:p-4 sm:ring-1 sm:ring-stone-200/70">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-xs font-extrabold text-stone-950 sm:mb-2">2</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 class="font-display text-xs font-bold text-stone-900 sm:text-sm">Geodeta i grunt</h3>
+                  <span class="rounded-md bg-stone-100 px-2 py-0.5 text-[10.5px] font-bold text-stone-700 sm:bg-white sm:ring-1 sm:ring-stone-200">2–3 odwierty</span>
+                </div>
+                <p class="mt-1 text-[11.5px] leading-snug text-stone-600 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+                  Zamów mapę do celów projektowych i opinię geotechniczną, żeby dobrać najtańszy i bezpieczny fundament.
+                </p>
               </div>
-              <p class="mt-2 text-xs leading-relaxed text-stone-300">
-                Zamów mapę do celów projektowych oraz prostą opinię geotechniczną (2–3 odwierty). Badanie wskaże nośność ziemi i poziom wód, co pozwoli dobrać najtańszy i najbezpieczniejszy fundament pod Twoją działkę.
-              </p>
             </div>
 
-            <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
-              <div class="flex items-center gap-2">
-                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-stone-950">3</span>
-                <h3 class="font-display text-sm font-bold text-white">Media i dojazd kontenerów</h3>
+            <div class="flex items-start gap-3 py-2.5 sm:block sm:rounded-xl sm:bg-stone-50 sm:p-4 sm:ring-1 sm:ring-stone-200/70">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-xs font-extrabold text-stone-950 sm:mb-2">3</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 class="font-display text-xs font-bold text-stone-900 sm:text-sm">Media i dojazd</h3>
+                  <span class="rounded-md bg-stone-100 px-2 py-0.5 text-[10.5px] font-bold text-stone-700 sm:bg-white sm:ring-1 sm:ring-stone-200">Prąd / Woda</span>
+                </div>
+                <p class="mt-1 text-[11.5px] leading-snug text-stone-600 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+                  Wyprowadź przepusty pod prąd, wodę i kanalizację (lub szambo) oraz zapewnij utwardzony dojazd dla 2 kontenerów.
+                </p>
               </div>
-              <p class="mt-2 text-xs leading-relaxed text-stone-300">
-                Przed wylaniem fundamentu wyprowadź w gruncie przepusty pod prąd, wodę i kanalizację (lub szambo/oczyszczalnię). Zapewnij też utwardzony dojazd na plac rozładunku dla transportu 2 kontenerów.
-              </p>
             </div>
 
-            <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
-              <div class="flex items-center gap-2">
-                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-stone-950">4</span>
-                <h3 class="font-display text-sm font-bold text-white">Równy fundament z kotwami</h3>
+            <div class="flex items-start gap-3 py-2.5 sm:block sm:rounded-xl sm:bg-stone-50 sm:p-4 sm:ring-1 sm:ring-stone-200/70">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-xs font-extrabold text-stone-950 sm:mb-2">4</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 class="font-display text-xs font-bold text-stone-900 sm:text-sm">Równy fundament</h3>
+                  <span class="rounded-md bg-emerald-100 px-2 py-0.5 text-[10.5px] font-bold text-emerald-800">Rysunek w cenie</span>
+                </div>
+                <p class="mt-1 text-[11.5px] leading-snug text-stone-600 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+                  Wypoziomowana <strong>płyta fundamentowa</strong> lub stopy/pale z kotwami — wg naszego gotowego planu kotwienia.
+                </p>
               </div>
-              <p class="mt-2 text-xs leading-relaxed text-stone-300">
-                Lekki dom stalowy wymaga <strong>idealnie wypoziomowanej płyty fundamentowej</strong> (lub stóp/pali poniżej strefy przemarzania) z solidnym zakotwieniem przeciw podmuchom wiatru — wg naszego rysunku kotwienia.
-              </p>
             </div>
           </div>
 
-          <div class="mt-5 flex flex-col items-start justify-between gap-3 rounded-xl bg-amber-500/10 p-4 ring-1 ring-amber-400/25 sm:flex-row sm:items-center">
-            <p class="text-xs leading-relaxed text-amber-100">
-              <strong class="text-amber-300">Ważne przy lekkiej konstrukcji stalowej:</strong> dostarczamy kompletny plan kotwienia i wytyczne fundamentowe dla Twojego wykonawcy, a stalowa konstrukcja spełnia rygorystyczne normy projektowe.
+          <div class="mt-3.5 flex flex-col items-stretch justify-between gap-2.5 rounded-xl bg-stone-900 p-3.5 text-white sm:mt-5 sm:flex-row sm:items-center sm:p-4">
+            <p class="text-[11.5px] leading-snug text-stone-200 sm:text-xs sm:leading-relaxed">
+              <strong class="text-amber-400">Wsparcie techniczne w cenie:</strong> otrzymujesz od nas pełny plan kotwienia i wytyczne fundamentowe dla swojego wykonawcy.
             </p>
             <button
               onclick="document.querySelector('[data-tab=oferta]').click()"
-              class="shrink-0 rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold text-stone-950 transition hover:bg-amber-400"
+              class="shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-center text-xs font-extrabold text-stone-950 transition hover:bg-amber-400 sm:py-2"
             >
               Skonfiguruj dom 3D →
             </button>

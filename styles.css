@@ -1,12 +1,84 @@
-:root {
+:root,
+html[data-theme='light'] {
+  /* TRYB JASNY: Wariant 3 — Granat Inżynieryjny i Miedź (High-Ticket Trust) */
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --t-page: #f2f6fb;
+  --t-surface: #ffffff;
+  --t-surface-alt: #e8eff8;
+  --t-surface-hover: #dde7f4;
+  --t-header: rgba(255, 255, 255, 0.93);
+  --t-dark: #0f2544;
+  --t-dark-deep: #09182e;
+  --t-dark-hover: #183763;
+  --t-border: #d2deed;
+  --t-border-soft: #e5edf7;
+  --t-text: #0f1e36;
+  --t-text-2: #334e68;
+  --t-text-muted: #5b728d;
+  --t-accent: #e2b659;
+  --t-accent-hover: #cfa142;
+  --t-accent-text: #0f1e36;
+  --t-accent-soft: #faf3e0;
+  --t-accent-soft-text: #8c681c;
+  --t-accent-bright: #f3d284;
+  --t-trust-bg: #e6f6f0;
+  --t-trust-text: #046c4e;
+  --t-trust-border: #a7e3ce;
+  --t-trust-hero-bg: rgba(9, 28, 54, 0.88);
+  --t-trust-hero-text: #7dd3fc;
+  --t-trust-hero-border: rgba(125, 211, 252, 0.45);
+  --t-radius-hero: 1.125rem;
+  --t-radius-card: 0.875rem;
+  --t-radius-btn: 0.65rem;
+  --t-shadow: 0 10px 26px -12px rgba(15, 37, 68, 0.14);
+}
+
+html[data-theme='dark'] {
+  /* TRYB CIEMNY: Wariant 4 — Obsydian i Szampańskie Złoto (Dark Mode Prestige) */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --t-page: #0c0e12;
+  --t-surface: #151921;
+  --t-surface-alt: #1d222d;
+  --t-surface-hover: #252c3a;
+  --t-header: rgba(15, 18, 24, 0.92);
+  --t-dark: #e2b659;
+  --t-dark-deep: #11141b;
+  --t-dark-hover: #cfa142;
+  --t-border: #2a3140;
+  --t-border-soft: #222836;
+  --t-text: #f5f5f4;
+  --t-text-2: #cbd5e1;
+  --t-text-muted: #94a3b8;
+  --t-accent: #e2b659;
+  --t-accent-hover: #f0c973;
+  --t-accent-text: #0c0e12;
+  --t-accent-soft: rgba(226, 182, 89, 0.16);
+  --t-accent-soft-text: #f3d284;
+  --t-accent-bright: #f3d284;
+  --t-trust-bg: rgba(16, 185, 129, 0.14);
+  --t-trust-text: #6ee7b7;
+  --t-trust-border: rgba(52, 211, 153, 0.35);
+  --t-trust-hero-bg: rgba(12, 14, 18, 0.88);
+  --t-trust-hero-text: #f3d284;
+  --t-trust-hero-border: rgba(226, 182, 89, 0.55);
+  --t-radius-hero: 1.25rem;
+  --t-radius-card: 1rem;
+  --t-radius-btn: 0.75rem;
+  --t-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.7);
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--t-page) !important;
+  color: var(--t-text) !important;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 h1, h2, h3, h4, .font-display {
@@ -32,12 +104,16 @@ canvas {
 }
 
 .custom-scroll::-webkit-scrollbar-thumb {
-  background: #d6d3d1;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 .custom-scroll::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: #94a3b8;
+}
+
+html[data-theme='dark'] .custom-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -64,7 +140,6 @@ canvas {
   animation: subtleFadeIn 0.28s ease-out both;
 }
 
-/* Drop-in toast badge inside 3D viewport */
 @keyframes popPulse {
   0% {
     opacity: 0;
@@ -86,4 +161,339 @@ canvas {
 
 .toast-pop {
   animation: popPulse 2.2s ease-out forwards;
+}
+
+/* ==========================================================================
+   WARSTWA TOKENÓW (TRYB JASNY: GRANAT I MIEDŹ / TRYB CIEMNY: OBSYDIAN I ZŁOTO)
+   ========================================================================== */
+header {
+  background-color: var(--t-header) !important;
+  border-color: var(--t-border) !important;
+}
+
+header nav {
+  background-color: var(--t-surface-alt) !important;
+}
+
+.bg-white,
+.bg-white\/95,
+.bg-white\/90 {
+  background-color: var(--t-surface) !important;
+}
+
+.bg-stone-50,
+.bg-stone-100 {
+  background-color: var(--t-surface-alt) !important;
+}
+
+@media (min-width: 640px) {
+  .sm\:bg-white {
+    background-color: var(--t-surface) !important;
+  }
+  .sm\:bg-stone-50 {
+    background-color: var(--t-surface-alt) !important;
+  }
+  .sm\:ring-stone-200,
+  .sm\:ring-stone-200\/70 {
+    --tw-ring-color: var(--t-border) !important;
+  }
+}
+
+.hover\:bg-stone-50:hover,
+.hover\:bg-stone-100:hover,
+.hover\:bg-stone-200:hover {
+  background-color: var(--t-surface-hover) !important;
+}
+
+.bg-stone-950 {
+  background-color: var(--t-dark-deep) !important;
+}
+
+.bg-stone-900,
+.bg-stone-900\/90 {
+  background-color: var(--t-dark) !important;
+}
+
+.hover\:bg-stone-800:hover,
+.hover\:bg-stone-700:hover {
+  background-color: var(--t-dark-hover) !important;
+}
+
+.border-stone-200,
+.border-stone-200\/80,
+.border-stone-300 {
+  border-color: var(--t-border) !important;
+}
+
+.border-stone-100,
+.divide-stone-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--t-border-soft) !important;
+}
+
+.ring-stone-200,
+.ring-stone-200\/70 {
+  --tw-ring-color: var(--t-border) !important;
+}
+
+.border-stone-900 {
+  border-color: var(--t-dark) !important;
+}
+
+.ring-stone-900 {
+  --tw-ring-color: var(--t-dark) !important;
+}
+
+#step-options-container button.border-stone-900 {
+  background-color: var(--t-accent-soft) !important;
+}
+
+.text-stone-900,
+.text-stone-800 {
+  color: var(--t-text) !important;
+}
+
+.text-stone-700,
+.text-stone-600 {
+  color: var(--t-text-2) !important;
+}
+
+.text-stone-500,
+.text-stone-400 {
+  color: var(--t-text-muted) !important;
+}
+
+.bg-amber-600,
+.bg-amber-500 {
+  background-color: var(--t-accent) !important;
+  color: var(--t-accent-text) !important;
+}
+
+.hover\:bg-amber-700:hover,
+.hover\:bg-amber-400:hover {
+  background-color: var(--t-accent-hover) !important;
+}
+
+.bg-amber-100,
+.bg-amber-100\/90,
+.bg-amber-100\/75,
+.bg-amber-50,
+.bg-amber-50\/80,
+.bg-amber-50\/70 {
+  background-color: var(--t-accent-soft) !important;
+}
+
+.border-amber-500,
+.border-amber-600 {
+  border-color: var(--t-accent) !important;
+}
+
+.text-amber-600,
+.text-amber-700,
+.text-amber-800,
+.text-amber-900 {
+  color: var(--t-accent-soft-text) !important;
+}
+
+.text-amber-400,
+.text-amber-300 {
+  color: var(--t-accent-bright) !important;
+}
+
+.bg-emerald-50,
+.bg-emerald-100 {
+  background-color: var(--t-trust-bg) !important;
+}
+
+.text-emerald-700,
+.text-emerald-800,
+.text-emerald-600 {
+  color: var(--t-trust-text) !important;
+}
+
+.ring-emerald-200,
+.border-emerald-200 {
+  --tw-ring-color: var(--t-trust-border) !important;
+  border-color: var(--t-trust-border) !important;
+}
+
+.bg-emerald-950\/80,
+.bg-emerald-950\/70 {
+  background-color: var(--t-trust-hero-bg) !important;
+  border-color: var(--t-trust-hero-border) !important;
+}
+
+.text-emerald-300 {
+  color: var(--t-trust-hero-text) !important;
+}
+
+.rounded-3xl {
+  border-radius: var(--t-radius-hero) !important;
+}
+
+.rounded-2xl {
+  border-radius: var(--t-radius-card) !important;
+}
+
+button.rounded-xl,
+input.rounded-xl,
+textarea.rounded-xl {
+  border-radius: var(--t-radius-btn) !important;
+}
+
+.shadow-sm {
+  box-shadow: var(--t-shadow) !important;
+}
+
+/* ==========================================================================
+   DOSTROJENIE TRYBU CIEMNEGO (OBSYDIAN I SZAMPAŃSKIE ZŁOTO)
+   ========================================================================== */
+html[data-theme='dark'] .nav-tab.bg-stone-900,
+html[data-theme='dark'] #hero-go-offer-btn,
+html[data-theme='dark'] #next-step-btn,
+html[data-theme='dark'] #contact-form button[type='submit'],
+html[data-theme='dark'] #ground-play-btn,
+html[data-theme='dark'] #brand-home-btn > span:first-child {
+  background-color: #e2b659 !important;
+  color: #0c0e12 !important;
+}
+
+html[data-theme='dark'] #brand-home-btn > span:first-child svg,
+html[data-theme='dark'] #hero-go-offer-btn svg {
+  color: #0c0e12 !important;
+}
+
+html[data-theme='dark'] #toggle-roof-btn {
+  background-color: rgba(21, 25, 33, 0.92) !important;
+  border-color: rgba(226, 182, 89, 0.45) !important;
+  color: #f3d284 !important;
+}
+
+html[data-theme='dark'] #ground-stage-pill,
+html[data-theme='dark'] #step-pills-bar .bg-stone-900,
+html[data-theme='dark'] #step-options-container .bg-stone-900,
+html[data-theme='dark'] #ground-stage-list .bg-stone-900 {
+  background-color: #e2b659 !important;
+  color: #0c0e12 !important;
+}
+
+html[data-theme='dark'] #step-options-container .bg-stone-900 .text-emerald-500 {
+  color: #064e3b !important;
+}
+
+html[data-theme='dark'] #view-kontakt .bg-stone-900,
+html[data-theme='dark'] #view-przygotowanie .bg-stone-900 {
+  background-color: #1b202b !important;
+  border: 1px solid rgba(226, 182, 89, 0.3) !important;
+  color: #f5f5f4 !important;
+}
+
+html[data-theme='dark'] #view-start .bg-stone-900.text-amber-400 {
+  background-color: rgba(226, 182, 89, 0.2) !important;
+  color: #f3d284 !important;
+}
+
+html[data-theme='dark'] #view-kontakt .bg-stone-900 a,
+html[data-theme='dark'] #view-kontakt .bg-stone-900 .text-stone-200 {
+  color: #f5f5f4 !important;
+}
+
+/* ==========================================================================
+   SUWAK TRYBU JASNEGO / CIEMNEGO (SŁOŃCE ↔ KSIĘŻYC)
+   ========================================================================== */
+.theme-switch {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 58px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  background-color: var(--t-surface-alt);
+  border: 1px solid var(--t-border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-switch:hover .theme-switch-track {
+  border-color: var(--t-accent);
+}
+
+.theme-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 37, 68, 0.22);
+  transform: translateX(0);
+  transition: transform 0.28s cubic-bezier(0.34, 1.35, 0.64, 1), background-color 0.25s ease;
+  z-index: 1;
+}
+
+.theme-switch-icon {
+  position: relative;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  transition: color 0.22s ease, opacity 0.22s ease;
+}
+
+.theme-switch-sun {
+  color: #e2b659;
+  opacity: 1;
+}
+
+.theme-switch-moon {
+  color: #5b728d;
+  opacity: 0.72;
+}
+
+/* Stan aktywny (Tryb ciemny — kółko przesuwa się w prawo na księżyc) */
+html[data-theme='dark'] .theme-switch-track {
+  background-color: #1b202b;
+  border-color: rgba(226, 182, 89, 0.42);
+}
+
+html[data-theme='dark'] .theme-switch-thumb {
+  background-color: #e2b659;
+  box-shadow: 0 2px 10px rgba(226, 182, 89, 0.35);
+  transform: translateX(28px);
+}
+
+html[data-theme='dark'] .theme-switch-sun {
+  color: #94a3b8;
+  opacity: 0.65;
+}
+
+html[data-theme='dark'] .theme-switch-moon {
+  color: #0c0e12;
+  opacity: 1;
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] textarea {
+  background-color: #0f1218 !important;
+  border-color: #2f3747 !important;
+  color: #f5f5f4 !important;
+}
+
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+  color: #64748b !important;
+}
+
+html[data-theme='dark'] .border-white\/70 {
+  border-color: rgba(255, 255, 255, 0.14) !important;
 }
